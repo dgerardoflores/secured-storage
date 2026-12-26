@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.2.8
+
+- Separa el README en inglés y español con navegación entre idiomas.
+- Simplifica la introducción y verifica los tamaños de bundles en ambas versiones.
+
 ## 2.2.7
 
 - Simplifica el inicio rápido y añade ejemplos prácticos y una demo interactiva sin conexiones externas.
