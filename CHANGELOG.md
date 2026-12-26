@@ -1,7 +1,8 @@
 # Changelog
 
-## 2.2.5
+## 2.2.6
 
+- Corrige las URL del repositorio para verificar la procedencia npm.
 - Mejora el README bilingüe con insignias, instalación por gestor, ejemplos de API, resultados y notas de seguridad.
 
 ## 2.2.4

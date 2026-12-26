@@ -1,6 +1,6 @@
 {
   "name": "secured-storage",
-  "version": "2.2.5",
+  "version": "2.2.6",
   "description": "Encrypted browser storage and vault using Web Crypto, AES-GCM, localStorage, sessionStorage and IndexedDB. React, Vue and Angular adapters with TypeScript types.",
   "main": "./dist/index.js",
   "type": "module",
@@ -45,12 +45,12 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/dgerardoflores/SecuredStorage.git"
+    "url": "git+https://github.com/dgerardoflores/secured-storage.git"
   },
   "bugs": {
-    "url": "https://github.com/dgerardoflores/SecuredStorage/issues"
+    "url": "https://github.com/dgerardoflores/secured-storage/issues"
   },
-  "homepage": "https://github.com/dgerardoflores/SecuredStorage#readme",
+  "homepage": "https://github.com/dgerardoflores/secured-storage#readme",
   "types": "./index.d.ts",
   "exports": {
     ".": {
