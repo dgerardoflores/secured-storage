@@ -36,24 +36,42 @@ pnpm add secured-storage
 
 ## Quick Start / Inicio rápido
 
-Create a new vault with a passphrase supplied by the user. Call `initialize` only once for a new vault. / Crea una bóveda nueva con una contraseña proporcionada por el usuario. Llama a `initialize` solo la primera vez.
+Save and retrieve a private draft in the browser. Supply the passphrase from the user. / Guarda y recupera un borrador privado en el navegador con una contraseña del usuario.
+
+```js
+import { createSecureStorage } from 'secured-storage/modern';
+
+async function saveDraft(passphrase) {
+  const storage = await createSecureStorage({
+    namespace: 'my-app', passphrase, driver: 'localStorage'
+  });
+  await storage.set('draft', { title: 'Propuesta' });
+  return await storage.get('draft'); // { title: 'Propuesta' }
+}
+```
+
+Use HTTPS or localhost. Key names are visible with this API. For session locking and IndexedDB, use the vault below. / Usa HTTPS o localhost. Las claves son visibles en esta API.
+
+### Vault quick start / Inicio rápido de bóveda
+
+Create a new vault with a user-supplied passphrase. Call `initialize` only once for a new vault. / Llama a `initialize` solo la primera vez.
 
 ```js
 import { createSecureVault } from 'secured-storage/vault';
 
-async function createPreferencesVault(passphrase) {
+async function createDraftVault(passphrase) {
   const vault = await createSecureVault({ namespace: 'my-app', driver: 'indexedDB' });
   try {
     await vault.initialize(passphrase);
-    await vault.set('theme', 'dark');
-    return await vault.get('theme'); // 'dark'
+    await vault.set('draft', { title: 'Propuesta' });
+    return await vault.get('draft'); // { title: 'Propuesta' }
   } finally {
     vault.dispose();
   }
 }
 ```
 
-For an existing vault, create an instance with the same namespace and driver, then call `unlock(passphrase)`. / Para una bóveda existente, usa el mismo namespace y controlador y llama a `unlock(passphrase)`.
+For an existing vault, use the same namespace and driver and call `unlock(passphrase)`. / Para una bóveda existente, usa el mismo namespace y controlador y llama a `unlock(passphrase)`.
 
 ## Choose an API / Elige una API
 
@@ -191,6 +209,9 @@ See the [framework guide](https://github.com/dgerardoflores/secured-storage/blob
 Read [vault security](https://github.com/dgerardoflores/secured-storage/blob/main/docs/vault-security.md), [crypto review](https://github.com/dgerardoflores/secured-storage/blob/main/docs/crypto-review.md) and [SECURITY.md](https://github.com/dgerardoflores/secured-storage/blob/main/SECURITY.md). / Consulta las limitaciones y recomendaciones de seguridad.
 
 ## Documentation / Documentación
+
+[Interactive playground / Demo interactiva](https://dgerardoflores.github.io/secured-storage/) · [First steps / Primeros pasos](https://github.com/dgerardoflores/secured-storage/blob/main/docs/first-steps.md) · [Reproducible benchmark / Medición reproducible](https://github.com/dgerardoflores/secured-storage/blob/main/docs/benchmark.md) · [Adoption metrics / Métricas](https://github.com/dgerardoflores/secured-storage/blob/main/docs/adoption.md)
+
 
 [English quickstart](https://github.com/dgerardoflores/secured-storage/blob/main/docs/quickstart-en.md) · [Vault API](https://github.com/dgerardoflores/secured-storage/blob/main/docs/vault.md) · [Frameworks](https://github.com/dgerardoflores/secured-storage/blob/main/docs/frameworks.md) · [Storagera](https://github.com/dgerardoflores/secured-storage/blob/main/docs/storagera.md) · [Recovery / Recuperación](https://github.com/dgerardoflores/secured-storage/blob/main/docs/resilience.md)
 
