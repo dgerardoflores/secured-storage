@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Secured Storage · Playground</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./playground.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">SECURED STORAGE / PLAYGROUND</p>
+      <h1>Explora una bóveda cifrada</h1>
+      <p>Guarda un borrador ficticio, bloquea la sesión y observa cómo cambia el contenido almacenado.</p>
+      <p class="notice">Demo local en memoria. Usa una frase de prueba incluida en el código, sin datos personales ni conexiones externas. Al recargar se pierde todo.</p>
+    </header>
+    <section aria-labelledby="session-title">
+      <h2 id="session-title">1. Sesión</h2>
+      <div class="actions">
+        <button id="initialize">Crear bóveda de prueba</button>
+        <button id="lock" disabled>Bloquear</button>
+        <button id="unlock" disabled>Desbloquear</button>
+        <button id="reset" class="secondary">Reiniciar demo</button>
+      </div>
+      <p id="status" role="status" aria-live="polite">Preparando demo…</p>
+    </section>
+    <section aria-labelledby="draft-title">
+      <h2 id="draft-title">2. Borrador privado</h2>
+      <p>Ejemplo ficticio: «Propuesta de proyecto para revisión».</p>
+      <div class="actions">
+        <button id="save" disabled>Guardar borrador</button>
+        <button id="read" disabled>Leer borrador</button>
+      </div>
+      <pre id="result" aria-live="polite">Sin lectura todavía.</pre>
+    </section>
+    <section aria-labelledby="stored-title">
+      <h2 id="stored-title">3. Almacenamiento cifrado</h2>
+      <p>Vista parcial de los registros en memoria. Los identificadores y valores se muestran tal como se almacenan.</p>
+      <pre id="stored">[]</pre>
+    </section>
+    <footer>
+      <a href="https://www.npmjs.com/package/secured-storage">npm</a> ·
+      <a href="https://github.com/dgerardoflores/secured-storage">GitHub</a> ·
+      <a href="https://github.com/dgerardoflores/secured-storage/blob/main/docs/vault-security.md">Seguridad</a>
+    </footer>
+  </main>
+</body>
+</html>

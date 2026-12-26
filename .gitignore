@@ -4,3 +4,5 @@ playwright-report/
 test-results/
 *.tgz
 sbom.cdx.json
+
+_site/

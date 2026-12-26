@@ -44,6 +44,7 @@ jobs:
       - run: pnpm exec playwright install --with-deps chromium firefox webkit
       - run: pnpm run test:browser
       - run: pnpm run test:examples
+      - run: pnpm run build:site && pnpm run test:site
   framework-minimum:
     runs-on: ubuntu-latest
     steps:
