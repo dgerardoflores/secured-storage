@@ -1,7 +1,7 @@
 {
   "name": "secured-storage",
-  "version": "2.2.6",
-  "description": "Encrypted browser storage and vault using Web Crypto, AES-GCM, localStorage, sessionStorage and IndexedDB. React, Vue and Angular adapters with TypeScript types.",
+  "version": "2.2.7",
+  "description": "Encrypted browser storage and vaults with Web Crypto, AES-GCM and IndexedDB. TypeScript support and React, Vue and Angular adapters.",
   "main": "./dist/index.js",
   "type": "module",
   "scripts": {
@@ -22,7 +22,11 @@
     "examples": "node examples/server.js",
     "test:examples": "node scripts/test-examples.js",
     "size:readme": "node scripts/update-readme-size.js",
-    "check:readme": "node scripts/update-readme-size.js --check"
+    "check:readme": "node scripts/update-readme-size.js --check",
+    "build:site": "node scripts/build-site.mjs",
+    "test:site": "node scripts/test-site.mjs",
+    "report:adoption": "node scripts/adoption-report.mjs",
+    "benchmark:repro": "node scripts/benchmark-repro.mjs"
   },
   "author": "Gerardo Flores",
   "license": "ISC",
@@ -41,7 +45,12 @@
     "javascript",
     "react",
     "vue",
-    "angular"
+    "angular",
+    "encrypted-localstorage",
+    "encrypted-indexeddb",
+    "browser-encryption",
+    "react-encrypted-storage",
+    "vault"
   ],
   "repository": {
     "type": "git",

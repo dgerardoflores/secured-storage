@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.2.7
+
+- Simplifica el inicio rápido y añade ejemplos prácticos y una demo interactiva sin conexiones externas.
+- Mejora los metadatos npm y añade mediciones reproducibles e informes semanales de descargas.
+
 ## 2.2.6
 
 - Corrige las URL del repositorio para verificar la procedencia npm.
