@@ -29,15 +29,15 @@ try {
       await password.fill(phrase);
       await page.getByRole('button', { name: 'Crear bóveda' }).click();
       await expect(page.locator('#status')).toHaveText('Bóveda desbloqueada');
-      await page.getByRole('button', { name: 'Cambiar tema' }).click();
-      await expect(page.locator('#view')).toHaveText('dark');
+      await page.getByRole('button', { name: 'Guardar borrador' }).click();
+      await expect(page.locator('#view')).toHaveText('Borrador privado de ejemplo');
       await page.getByRole('button', { name: 'Bloquear', exact: true }).click();
       await expect(page.locator('#view')).toHaveText('Bóveda bloqueada');
       await page.reload();
       await expect(page.locator('#view')).toHaveText('Bóveda bloqueada');
       await password.fill(phrase);
       await page.getByRole('button', { name: 'Desbloquear' }).click();
-      await expect(page.locator('#view')).toHaveText('dark');
+      await expect(page.locator('#view')).toHaveText('Borrador privado de ejemplo');
       if (errors.length) throw new Error(name + ': ' + errors.join(', '));
       console.log('Ejemplo correcto: ' + name);
     } finally { await context.close(); }

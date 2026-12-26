@@ -17,7 +17,7 @@ function documentFor(environment) {
       <button name="action" value="unlock">Desbloquear</button>
     </form>
     <button id="lock" type="button">Bloquear</button>
-    <button id="theme" type="button">Cambiar tema</button>
+    <button id="draft" type="button">Guardar borrador</button>
     <p id="status" role="status">Bóveda bloqueada</p>
     <div id="view"></div>
     <script type="module" src="/bundle/${environment}.js"></script>` : '<h1>Ejemplos de SecuredStorage</h1>';

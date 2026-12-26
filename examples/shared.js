@@ -21,10 +21,10 @@ export async function startDemo(name, mountView) {
   document.querySelector('#lock').addEventListener('click', () => {
     vault.lock(); status.textContent = 'Bóveda bloqueada';
   });
-  document.querySelector('#theme').addEventListener('click', async () => {
+  document.querySelector('#draft').addEventListener('click', async () => {
     try {
-      await vault.update('theme', value => value === 'dark' ? 'light' : 'dark');
-      status.textContent = 'Tema guardado';
+      await vault.set('draft', 'Borrador privado de ejemplo');
+      status.textContent = 'Borrador guardado';
     } catch (error) { report(error); }
   });
   window.addEventListener('pagehide', () => { unmount(); vault.dispose(); }, { once: true });
