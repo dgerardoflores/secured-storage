@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.2.5
+
+- Mejora el README bilingüe con insignias, instalación por gestor, ejemplos de API, resultados y notas de seguridad.
+
 ## 2.2.4
 
 - Corrige lecturas desactualizadas durante actualizaciones concurrentes de localStorage usando un diario cifrado en IndexedDB.
